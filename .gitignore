@@ -1,0 +1,22 @@
+.DS_Store
+Thumbs.db
+
+# Database and connection files
+*.db
+*.sqlite
+*.sqlite3
+*.env
+.env.*
+
+# DBeaver local metadata
+.dbeaver/
+*.dbeaver-data-sources.xml
+
+# Raw source data is intentionally excluded from the repository
+data/
+*.zip
+
+# Temporary files
+*.tmp
+*.log
+

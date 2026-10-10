@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .box { fill: #ffffff; stroke: #9fb3c8; stroke-width: 2; rx: 14; }
+      .head { fill: #17365d; rx: 14; }
+      .title { fill: #ffffff; font: 700 22px Arial, sans-serif; }
+      .field { fill: #243b53; font: 17px Arial, sans-serif; }
+      .key { fill: #b45309; font: 700 16px Arial, sans-serif; }
+      .line { stroke: #526d82; stroke-width: 3; fill: none; }
+      .optional { stroke: #94a3b8; stroke-width: 2.5; stroke-dasharray: 10 8; fill: none; }
+      .note { fill: #526d82; font: italic 16px Arial, sans-serif; }
+      .page-title { fill: #172b4d; font: 700 34px Arial, sans-serif; }
+      .subtitle { fill: #5e6c84; font: 19px Arial, sans-serif; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#526d82"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1600" height="980"/>
+  <text class="page-title" x="70" y="58">Olist e-commerce data model</text>
+  <text class="subtitle" x="70" y="92">Primary analytical relationships used by the SQL project</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M350 310 H470"/>
+  <path class="line" marker-end="url(#arrow)" d="M760 310 H875"/>
+  <path class="line" marker-end="url(#arrow)" d="M1145 275 H1265"/>
+  <path class="line" marker-end="url(#arrow)" d="M1010 420 V555"/>
+  <path class="line" marker-end="url(#arrow)" d="M610 420 V555"/>
+  <path class="line" marker-end="url(#arrow)" d="M530 420 L320 555"/>
+  <path class="optional" d="M210 420 H40 V870 H475"/>
+  <path class="optional" d="M1010 750 V830 H735"/>
+
+  <g transform="translate(70 190)">
+    <rect class="box" width="280" height="230"/>
+    <rect class="head" width="280" height="58"/>
+    <text class="title" x="22" y="38">customers</text>
+    <text class="key" x="22" y="91">PK customer_id</text>
+    <text class="field" x="22" y="124">customer_unique_id</text>
+    <text class="field" x="22" y="157">customer_zip_code_prefix</text>
+    <text class="field" x="22" y="190">customer_city, state</text>
+  </g>
+
+  <g transform="translate(470 155)">
+    <rect class="box" width="290" height="265"/>
+    <rect class="head" width="290" height="58"/>
+    <text class="title" x="22" y="38">orders</text>
+    <text class="key" x="22" y="91">PK order_id</text>
+    <text class="key" x="22" y="124">FK customer_id</text>
+    <text class="field" x="22" y="157">order_status</text>
+    <text class="field" x="22" y="190">purchase / approval dates</text>
+    <text class="field" x="22" y="223">carrier / delivery dates</text>
+    <text class="field" x="22" y="252">estimated delivery date</text>
+  </g>
+
+  <g transform="translate(875 135)">
+    <rect class="box" width="270" height="285"/>
+    <rect class="head" width="270" height="58"/>
+    <text class="title" x="22" y="38">order_items</text>
+    <text class="key" x="22" y="91">PK order_id + item_id</text>
+    <text class="key" x="22" y="124">FK product_id</text>
+    <text class="key" x="22" y="157">FK seller_id</text>
+    <text class="field" x="22" y="190">shipping_limit_date</text>
+    <text class="field" x="22" y="223">price</text>
+    <text class="field" x="22" y="256">freight_value</text>
+  </g>
+
+  <g transform="translate(1265 145)">
+    <rect class="box" width="270" height="240"/>
+    <rect class="head" width="270" height="58"/>
+    <text class="title" x="22" y="38">products</text>
+    <text class="key" x="22" y="91">PK product_id</text>
+    <text class="field" x="22" y="124">product_category_name</text>
+    <text class="field" x="22" y="157">description attributes</text>
+    <text class="field" x="22" y="190">weight and dimensions</text>
+  </g>
+
+  <g transform="translate(1265 515)">
+    <rect class="box" width="270" height="190"/>
+    <rect class="head" width="270" height="58"/>
+    <text class="title" x="22" y="38">category_translation</text>
+    <text class="key" x="22" y="91">PK category name</text>
+    <text class="field" x="22" y="126">English category name</text>
+    <text class="note" x="22" y="160">Logical join, no database FK</text>
+  </g>
+  <path class="optional" d="M1400 385 V515"/>
+
+  <g transform="translate(865 555)">
+    <rect class="box" width="290" height="195"/>
+    <rect class="head" width="290" height="58"/>
+    <text class="title" x="22" y="38">sellers</text>
+    <text class="key" x="22" y="91">PK seller_id</text>
+    <text class="field" x="22" y="126">seller_zip_code_prefix</text>
+    <text class="field" x="22" y="159">seller_city, state</text>
+  </g>
+
+  <g transform="translate(470 555)">
+    <rect class="box" width="290" height="195"/>
+    <rect class="head" width="290" height="58"/>
+    <text class="title" x="22" y="38">order_payments</text>
+    <text class="key" x="22" y="91">PK order_id + sequence</text>
+    <text class="field" x="22" y="126">payment_type</text>
+    <text class="field" x="22" y="159">installments, value</text>
+  </g>
+
+  <g transform="translate(70 555)">
+    <rect class="box" width="300" height="215"/>
+    <rect class="head" width="300" height="58"/>
+    <text class="title" x="22" y="38">order_reviews</text>
+    <text class="key" x="22" y="91">PK review_id + order_id</text>
+    <text class="field" x="22" y="126">review_score</text>
+    <text class="field" x="22" y="159">title and message</text>
+    <text class="field" x="22" y="192">creation / answer dates</text>
+  </g>
+
+  <g transform="translate(475 805)">
+    <rect class="box" width="260" height="135"/>
+    <rect class="head" width="260" height="58"/>
+    <text class="title" x="22" y="38">geolocation</text>
+    <text class="key" x="22" y="91">PK generated ID</text>
+    <text class="field" x="22" y="122">zip prefix, lat/lng</text>
+  </g>
+
+  <text class="note" x="780" y="890">Dashed lines indicate optional analytical joins by zip prefix or category name.</text>
+</svg>
